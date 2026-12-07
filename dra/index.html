@@ -483,6 +483,55 @@ footer img{height:18px;display:block}
   .qrow{grid-template-columns:32px 1fr}.qside{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* three layers: survey answer · digital twin · cohort twin */
+.dig{background:var(--accent)}
+.tw{position:relative}
+.tw:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(143,179,217,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.tw .pf .bg{fill:#0E3460}.tw .pf .sk{fill:#7FA6CF}.tw .pf .h{fill:#2E5F95}.tw .pf .coat{fill:#C9DAEB}.tw .pf .sh{fill:#A9C1DA}
+.tw .pf .scrub{fill:var(--accent)}.tw .pf .lap{stroke:#A9C1DA}.tw .pf .eye{fill:#0A2240}.tw .pf .ln{stroke:#0A2240}.tw .pf .gl{stroke:#0A2240}.tw .pf .stp{stroke:#0A2240}.tw .pf .stc{fill:#2E5F95}
+.av.tw{position:relative}
+.split{position:relative}
+.split .twc{position:absolute;inset:0;clip-path:inset(0 0 0 50%);transition:clip-path .7s var(--ease)}
+.split .sl{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;transition:left .7s var(--ease)}
+.ftc:hover .split .twc{clip-path:inset(0 0 0 0)}
+.ftc:hover .split .sl{left:0}
+.split .tg{position:absolute;bottom:8px;font-size:12px;font-weight:700;padding:2px 6px;border-radius:var(--rs);transition:opacity .3s}
+.split .tg.a{left:8px;background:#fff;color:var(--navy)}
+.split .tg.b{right:8px;background:var(--accent);color:#fff}
+.ftc:hover .split .tg.a{opacity:0}
+.lin{display:flex;align-items:center;gap:0}
+.ln-n{display:flex;flex-direction:column;align-items:center;text-align:center;width:168px;flex:none}
+.ln-n .av,.ln-doc{width:72px;height:72px;margin-bottom:12px}
+.ln-n b{font:800 16px var(--fh);color:var(--navy)}
+.ln-n span{font-size:14px;color:var(--slate)}
+.ln-doc{border-radius:var(--r);background:var(--hl);display:grid;place-items:center}
+.ln-doc svg{width:40px;height:40px;fill:none;stroke:var(--navy);stroke-width:1.6}
+.ln-a{flex:1;height:2px;min-width:24px;margin-top:-44px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);background-size:12px 2px;animation:flow .8s linear infinite}
+.ln-sep{width:1px;align-self:stretch;background:var(--line2);margin:0 24px}
+@keyframes flow{to{background-position:12px 0}}
+.nums.n3{grid-template-columns:repeat(3,1fr);gap:10px}
+.nums.n3 b{font-size:26px}
+.mini-n span{gap:0}
+.ud i.d{background:var(--accent)}
+.rk-track .anim i.dig{background:var(--accent)}
+.src.v i{background:var(--navy)}
+.src.g i{background:var(--accent)}
+.src.x i{background:none;border:1.5px dashed var(--hover)}
+.src.ok i{background:var(--green)}
+.src.inf i{background:var(--amber)}
+.tr .t .d{background:var(--accent)}
+.tal .legend .lg.dig{background:var(--accent)}
+.say.d{background:var(--accent);color:#fff}
+.say.v{background:#fff;color:var(--navy)}
+.lt .ph.tw:after{border-radius:var(--r)}
+.lt .bdg{position:absolute;top:6px;left:6px;z-index:2;font-size:11px;font-weight:700;padding:2px 6px;border-radius:var(--rs);background:#fff;color:var(--navy);transition:background .3s,color .3s}
+.lt .bdg.d{background:var(--accent);color:#fff}
+.lt .bdg.c{background:rgba(8,26,48,.6);color:#D7E1EC;outline:1px dashed var(--mist);outline-offset:-1px}
+.hc .ar{color:var(--muted);font-size:18px;margin:0 -4px}
+.plate-src{position:absolute;left:22px;top:18px;display:flex;align-items:center;gap:10px;color:#D7E1EC;font-size:13px;font-weight:600}
+.plate-src .av{box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+.dumb .dt{fill:var(--accent)}
+
 /* new charts */
 .nodata{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:240px;border:1px dashed var(--line);border-radius:var(--r);color:var(--slate)}
 .nodata svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.8}
@@ -625,13 +674,17 @@ const ICO={
 };
 const cap=c=>`<span class="cap ${c?'cur':'fut'}"><i></i>${c?'Current capability':'Future capability'}</span>`;
 const chip=t=>`<span class="chip">${t}</span>`;
-const leg=t=>`<i class="lg ${t==='r'?'real':t==='s'?'syn':t}"></i>`;
+const leg=t=>`<i class="lg ${t==='r'?'real':t==='s'?'syn':t==='d'?'dig':t}"></i>`;
 const head=(t,c,right='',sub='')=>`<div class="ph"><div><div class="ph-t"><h1>${t}</h1>${cap(c)}</div>${sub?`<div class="ph-sub">${sub}</div>`:''}</div><div class="ph-r">${right}</div></div>`;
 const seg=(act,opts,val,cls='',dis=[],rec=null,extra='')=>`<div class="seg ${cls}">${opts.map(([v,l])=>`<button data-act="${act}" data-v="${v}" ${extra} class="${v===val?'on':''} ${v===rec?'rec':''}" ${dis.includes(v)?'disabled':''}>${l}</button>`).join('')}</div>`;
 const kpi=(l,v,o={},bar='')=>`<div class="kpi"><label>${l}</label><b>${num(v,o)}</b>${bar?`<div class="track">${bar}</div>`:''}</div>`;
 function pulse(a,w=80,h=28){const m=h/2,A=a*(h/2-2);const P=[[0,0],[w*.2,0],[w*.25,-.35],[w*.31,1],[w*.37,-.95],[w*.43,.75],[w*.5,-.55],[w*.56,.38],[w*.62,-.22],[w*.68,.12],[w*.75,0],[w,0]];return 'M'+P.map(([x,y])=>`${x.toFixed(1)} ${(m+y*A).toFixed(1)}`).join(' L')}
 const sig=(d,i=0)=>`<svg class="sig" viewBox="0 0 80 28" width="80" height="28"><path class="anim draw" pathLength="1" style="transition-delay:${i*60}ms" d="${pulse(d)}"/></svg>`;
-const srcTag=(s,ref)=>s==='g'?`<span class="src g"><i></i>Grounded · ${ref}</span>`:`<span class="src x"><i></i>Inferred</span>`;
+const srcTag=(s,ref)=>s==='v'?`<span class="src v"><i></i>Survey answer · ${ref}</span>`:s==='g'?`<span class="src g"><i></i>Digital twin · from ${ref}</span>`:`<span class="src x"><i></i>Cohort twin</span>`;
+const chatTag=(s,ref)=>s==='g'?`<span class="src ok"><i></i>Based on ${ref}</span>`:`<span class="src inf"><i></i>No direct survey answer</span>`;
+const LAY=[['svy','Survey'],['twin','Twins'],['exp','Expand']];
+const VIEWS=[['svy','Survey answers'],['twin','+ Digital twins'],['exp','+ Cohort twins']];
+const legend3=()=>`<div class="legend"><span>${leg('r')}Survey answer</span><span>${leg('d')}Digital twin</span><span>${leg('s')}Cohort twin</span></div>`;
 
 /* ---------- data (illustrative values; structure follows an obesity HCP survey) ---------- */
 const COH=[
@@ -655,8 +708,8 @@ function comp(c){const r=rng(c.id+'c');const norm=a=>{const s=a.reduce((x,y)=>x+
  ['Location',['Major city','Suburb','Town'],norm([3+r()*2,4+r()*2,2+r()*2])],
  ['Years in practice',['Under 10','10–20','Over 20'],norm([2+r()*3,4+r()*3,3+r()*3])],
  ['Obesity patients per month',['Under 50','50–150','Over 150'],norm([3+r()*3,4+r()*2,2+r()*2])]]}
-function twinFrom(c,seed,id){const r=rng(seed);return{coh:c.id,id:id||`${c.pfx}-${c.market}-${10000+Math.floor(r()*89999)}`,yrs:4+Math.floor(r()*27),
- setting:r()<.78?'Community':'Academic',pts:20+Math.floor(r()*18)*10,waves:1+Math.floor(r()*3)}}
+function twinFrom(c,seed,id){const r=rng(seed);const o={coh:c.id,id:id||`${c.pfx}-${c.market}-${10000+Math.floor(r()*89999)}`,yrs:4+Math.floor(r()*27),
+ setting:r()<.78?'Community':'Academic',pts:20+Math.floor(r()*18)*10,waves:1+Math.floor(r()*3)};o.ans=o.waves*(180+Math.floor(r()*60));return o}
 const twinAt=(c,i)=>twinFrom(c,c.id+'#'+i);
 
 const MODES=[['quick','Quick ask'],['survey','Survey pre-test'],['message','Message test'],['tpp','TPP / conjoint'],['interview','Twin interview']];
@@ -664,29 +717,31 @@ const MSGS=[['A','Weight loss','Most patients reach at least 10% weight loss on 
 const BR=['Brand A','Brand B','Brand C','Brand D','Brand E'];
 const BRM=[['Magnitude of weight loss',[30,6,52,8,4]],['Comorbidity improvement',[38,8,40,6,8]],['Durability',[32,10,40,10,8]],['Tolerability',[26,18,24,22,10]],['Coverage & access',[28,22,20,18,12]],['Convenience',[14,36,12,34,4]]];
 const DRV=[['Magnitude of weight loss',.46,.5],['Durability of weight loss',.38,.33],['Comorbidity improvement',.34,.41],['Long-term safety',.22,.18],['Insurance coverage',.17,.26],['GI side effects',.08,.12],['Out-of-pocket cost',.03,.1],['Route of administration',-.12,-.04],['Dosing frequency',-.31,-.24],['Titration schedule',-.42,-.36]];
-const recSrc=m=>m==='full'?'real':m==='partial'?'blend':'syn';
+const recSrc=m=>m==='full'?'svy':'twin';
 const RES={
- dist:{real:[5,11,27,38,19],syn:[4,9,24,41,22]},
- msgs:[{k:'A',t:'Weight loss',syn:69},{k:'B',t:'Comorbidities',syn:74},{k:'C',t:'Durability',syn:61},{k:'D',t:'Once-daily pill',syn:56}],
+ dist:{svy:[5,11,27,38,19],twin:[4,10,25,40,21],coh:[4,9,24,41,22]},
+ msgs:[{k:'A',t:'Weight loss',twin:67,coh:70},{k:'B',t:'Comorbidities',twin:75,coh:73},{k:'C',t:'Durability',twin:60,coh:63},{k:'D',t:'Once-daily pill',twin:54,coh:59}],
  seg:{A:[68,73,70],B:[76,70,79],C:[60,64,62],D:[58,47,61]},
- qs:[{q:'Q1 Likely to prescribe',real:57,syn:63},{q:'Q2 Message B top-2',real:null,syn:74},{q:'Q3 Coverage is main barrier',real:44,syn:48},{q:'Q4 Brand C, last T2D patient',real:38,syn:35},{q:'Q5 Lifestyle only, over 50%',real:29,syn:34}],
+ qs:[{q:'Q3 Coverage is main barrier',svy:44,twin:47},{q:'Q4 Brand C, last T2D patient',svy:38,twin:36},{q:'Q5 Lifestyle only, over 50%',svy:29,twin:32},{q:'Q6 Guidelines strongly inform',svy:42,twin:45},{q:'Q7 Prefers early medication',svy:53,twin:58}],
 };
 const DIST_L=['Very unlikely','Unlikely','Neutral','Likely','Very likely'];
-function RKf(v){const R=coh(S.studyCohort).real,N=Math.max(S.studyN,R);
- return v==='real'?{n:R,r:R,s:0,eff:R,ds:1}:v==='blend'?{n:N,r:R,s:N-R,eff:R+.4*(N-R),ds:R/N}:{n:N,r:0,s:N,eff:.4*N,ds:0}}
+function RKf(v){const R=coh(S.studyCohort).real,N=Math.max(S.studyN,R),s=Math.min(96,R),d=v==='svy'?0:R-s,c=v==='exp'?N-R:0;return{n:s+d+c,s,d,c,eff:s+.7*d+.4*c}}
 const moeOf=n=>1.96*Math.sqrt(.25/n)*100;
 const VOX=[
- [['I need head-to-head weight loss data against the injectables first.','g','Q14'],['My patients are already doing well on weekly injections.','x']],
- [['Coverage decides this, not me. Until it is on formulary I won’t start anyone.','g','Q16'],['I would wait for a year of real-world experience.','x']],
- [['It depends on how close the weight loss gets to what I see today.','g','Q14'],['I would try it in patients who refuse to inject.','x']],
- [['A pill with no food restrictions removes a real barrier for my patients.','g','Q38'],['I would use it for maintenance after an injectable.','x']],
- [['I have patients waiting for an oral option right now.','g','Q38'],['It fits how my patients already take their diabetes medication.','x']],
+ [['I need head-to-head weight loss data against the injectables before I switch anyone.','v','Q38 · Probe 1'],['My patients are already doing well on weekly injections.','g','Q14, Q31'],['I would wait for more experience with it.','x']],
+ [['Coverage decides this, not me. Until it is on formulary I won’t start anyone.','v','Q16 · Probe 2'],['I would wait for a year of real-world experience.','g','Q38'],['Cost is the barrier for my patients.','x']],
+ [['It depends on how close the weight loss gets to what I see today.','v','Q38 · Probe 1'],['I would try it in patients who refuse to inject.','g','Q14, Q38'],['Worth a try for some patients.','x']],
+ [['A pill with no food restrictions removes a real barrier for my patients.','v','Q38 · Probe 1'],['I would use it for maintenance after an injectable.','g','Q31, Q38'],['Patients will ask for it by name.','x']],
+ [['I have patients waiting for an oral option right now.','v','Q38 · Probe 1'],['It fits how my patients already take their diabetes medication.','g','Q31'],['I would start it early.','x']],
 ];
 const VERB=[
- {q:'I can write the prescription in a minute. Getting it covered takes my staff a week, and that is where most patients drop off.',id:'PCP-US-48213',s:'g',ref:'Q16 · Probe 2'},
- {q:'Patients ask for a pill before they ask about efficacy. Many of them have been waiting to avoid injections.',id:'PCP-US-27760',s:'x'},
- {q:'For patients with diabetes, I lead with comorbidities. For everyone else, the conversation is about how much weight they will lose.',id:'PCP-US-61094',s:'g',ref:'Q31'},
+ {q:'I can write the prescription in a minute. Getting it covered takes my staff a week, and that is where most patients drop off.',id:'PCP-US-48213',s:'v',ref:'Q16 · Probe 2'},
+ {q:'For patients with diabetes, I lead with comorbidities. For everyone else, the conversation is about how much weight they will lose.',id:'PCP-US-61094',s:'v',ref:'Q31 · Probe 1'},
+ {q:'GI side effects are why my patients stop, not cost. I titrate slowly and most of them stay on.',id:'PCP-US-35802',s:'v',ref:'Q16 · Probe 3'},
+ {q:'Patients ask for a pill before they ask about efficacy. I would offer it first to the ones who have refused injections.',id:'PCP-US-27760',s:'g',ref:'Q14, Q38'},
+ {q:'A once-daily pill with no food rules would be easy to add to what my patients already take.',id:'cohort-v1',s:'x'},
 ];
+const VPICK={svy:[0,1,2],twin:[0,3,1],exp:[0,3,4]};
 const EVID=[['Q8','Obesity patients per month','About 120','W1'],['Q14','Most important treatment driver','Magnitude of weight loss','W1'],['Q16','Main barrier to treatment','Insurance coverage','W1'],['P2','Follow-up probe · where treatments fall short','Prior authorization delays','W1'],['Q31','Most recent patient with obesity and T2D','Brand C','W1'],['Q38','Prefers to start medication early','Somewhat agree','W1']];
 const SCRIPT=[
  ['What matters most when you choose an anti-obesity medication?','How much weight my patients lose, and whether it improves their comorbidities: blood pressure, A1c, sleep apnea. If the weight comes back when they stop, that matters too.','g','Q14 · Q8',['Q14','Q8']],
@@ -705,7 +760,7 @@ const LIVEQ_GEN={o:[['Yes',.5],['Unsure',.2],['No',.3]],x:['It depends','Hard to
 
 /* ---------- state ---------- */
 const S={screen:'audiences',cohortId:null,q:'',fMkt:new Set(),aud:{mode:'blend',total:500},
- studyCohort:'pcp-us',mode:'message',studyN:600,view:'blend',opt:3,twin:null,chat:[],talk:false,
+ studyCohort:'pcp-us',mode:'message',studyN:600,view:'exp',opt:3,twin:null,chat:[],talk:false,
  fieldN:150,fieldMk:new Set(['US']),netMsg:'B',
  questions:[
   {t:'How likely are you to prescribe a once-daily oral option to appropriate patients in the next 6 months?',m:'partial',ref:'Q38 · Wave 1',n:96},
@@ -714,7 +769,7 @@ const S={screen:'audiences',cohortId:null,q:'',fMkt:new Set(),aud:{mode:'blend',
   {t:'For your most recent patient with obesity and type 2 diabetes, which treatment did you prescribe?',m:'full',ref:'Q31 · Wave 1'},
   {t:'What share of your patients with obesity are managed with lifestyle changes only?',m:'full',ref:'Q27 · Wave 1'},
  ]};
-S.questions.forEach(q=>q.src=recSrc(q.m));
+S.questions.forEach(q=>q.src=recSrc(q.m));S.questions[1].src='exp';
 const SCR={audiences:['Audiences',1],studies:['Studies',1],results:['Results',1],trust:['Trust',0],field:['Field',0],reports:['Reports',0],network:['Network',0]};
 
 /* ---------- router ---------- */
@@ -731,12 +786,12 @@ function cohortCards(){const l=filtered();if(!l.length)return `<div class="empty
  return l.map((c,i)=>`<div class="cc anim fade" style="transition-delay:${i*40}ms" data-act="cohort" data-id="${c.id}" tabindex="0">
   <div class="cc-top"><div class="stack">${[0,1,2,3,4].map(k=>av(twinAt(c,k).id)).join('')}<span class="cc-more">+${fmt(c.real-5)}</span></div></div>
   <h3>${c.name}</h3><div class="cc-m">${chip(c.market)}${chip(c.spec)}${chip(c.wave)}</div>
-  <div class="cc-f"><div><b>${fmt(c.real)}</b><label>verified physicians</label></div>${sig(c.depth,i)}</div></div>`).join('')}
+  <div class="cc-f"><div><b>${fmt(c.real)}</b><label>surveyed physicians</label></div>${sig(c.depth,i)}</div></div>`).join('')}
 function rAud(){
  if(S.cohortId)return rCohort();
  const tot=COH.reduce((a,c)=>a+c.real,0);
  return head('Audiences',1)+
- `<div class="kpis">${kpi('Verified physicians',tot)}${kpi('Physician twins',tot)}${kpi('Cohort twins',COH.length)}${kpi('Markets',uniq(COH.map(c=>c.market)).length)}</div>
+ `<div class="kpis">${kpi('Surveyed physicians',tot)}${kpi('Digital twins',tot)}${kpi('Cohorts',COH.length)}${kpi('Markets',uniq(COH.map(c=>c.market)).length)}</div>
  <div class="filt"><div class="tchips">${uniq(COH.map(c=>c.market)).map(m=>`<button class="tchip ${S.fMkt.has(m)?'on':''}" data-act="mkt" data-v="${m}">${m}</button>`).join('')}</div>
  <div class="search">${ICO.search}<input data-in="q" placeholder="Search cohorts" value="${esc(S.q)}" aria-label="Search cohorts"></div></div>
  <div class="cgrid" id="cgrid">${cohortCards()}</div>`}
@@ -744,22 +799,32 @@ function refreshCards(){const b=$('#cgrid');b.innerHTML=cohortCards();animate(b)
 
 const AMAX=1200,PER=5,SLOTS=AMAX/PER;
 function audCalc(c){const m=S.aud.mode;const real=m==='syn'?0:c.real;const syn=m==='blend'?Math.max(0,S.aud.total-c.real):m==='syn'?S.aud.total:0;const eff=real+syn*.4;return{real,syn,tot:real+syn,eff,moe:moeOf(Math.max(eff,1))}}
+const DOC='<svg viewBox="0 0 40 40"><rect x="8" y="4" width="24" height="32" rx="2"/><path d="M13 12h14M13 18h14M13 24h9"/><path d="M13 30l2 2 4-4"/></svg>';
+function lineage(c){const t=twinAt(c,0);
+ return `<div class="card mt"><div class="lin">
+  <div class="ln-n anim fade">${av(t.id)}<b>Surveyed physician</b><span>${t.id}</span></div><div class="ln-a"></div>
+  <div class="ln-n anim fade" style="transition-delay:150ms"><div class="ln-doc">${DOC}</div><b>Survey answers</b><span>${t.waves} waves · ${fmt(t.ans)} answers</span></div><div class="ln-a"></div>
+  <div class="ln-n anim fade" style="transition-delay:300ms">${av(t.id,'tw')}<b>Digital twin</b><span>Answers new questions</span></div>
+  <div class="ln-sep"></div>
+  <div class="ln-n anim fade" style="transition-delay:450ms">${av('cohort-lineage','',true)}<b>Cohort twin</b><span>Expands the sample</span></div>
+ </div></div>`}
 function rCohort(){const c=coh(S.cohortId),cv=cov(c);
  return `<button class="btn ghost back" data-act="back">${ICO.back}Audiences</button>`+
  head(c.name,1,`<button class="btn" data-act="useCohort">Use in study</button>`,[c.market,c.spec,'Latest wave · '+c.wave].map(chip).join(''))+
  `<div class="g-cd"><div class="card">
    <div class="wall" id="wall">${Array.from({length:SLOTS},(_,i)=>`<div class="wt" data-i="${i}" style="animation-delay:${(i%20)*14+Math.floor(i/20)*22}ms">${face(twinAt(c,i).id)}</div>`).join('')}</div>
-   <div class="wall-f"><div class="legend"><span><span class="lgv">${face('legend-r')}</span>Physician twin</span><span><span class="lgv gh">${face('legend-s')}</span>Synthetic twin</span></div><span>1 tile = ${PER} physicians</span></div>
+   <div class="wall-f"><div class="legend"><span><span class="lgv">${face('legend-r')}</span>Surveyed physician</span><span><span class="lgv gh">${face('legend-s')}</span>Cohort twin</span></div><span>1 tile = ${PER} physicians</span></div>
  </div>
  <div class="card sticky aud-card"><h3>Audience size</h3>
-   ${seg('audMode',[['real','Real'],['blend','Blended'],['syn','Synthetic']],S.aud.mode,'full')}
-   <div class="nums"><div><label>${leg('r')}Real</label><b id="aR">0</b></div><div><label>${leg('s')}Synthetic</label><b id="aS">0</b></div></div>
+   ${seg('audMode',[['real','Surveyed'],['blend','Expanded'],['syn','Cohort only']],S.aud.mode,'full')}
+   <div class="nums"><div><label>${leg('r')}Surveyed physicians</label><b id="aR">0</b></div><div><label>${leg('s')}Cohort twins</label><b id="aS">0</b></div></div>
    <div class="track big"><i id="aBR" class="anim w real"></i><i id="aBS" class="anim w syn"></i></div>
    <input type="range" id="aSl" data-in="audN" step="5" aria-label="Audience size">
    <div class="stats"><div><label>Total</label><b id="aT">0</b></div><div><label>Effective n</label><b id="aE">0</b></div><div><label>Margin of error</label><b id="aM">0</b></div></div>
  </div></div>
- <div class="card-h mt"><h3>Meet the panel</h3>${chip(fmt(c.real)+' physician twins')}</div>
- <div class="ft">${[0,1,2,3,4,5].map(i=>{const t=twinAt(c,i);return `<div class="ftc anim fade" style="transition-delay:${i*70}ms"><div class="ph">${face(t.id)}</div><div class="bd"><b>${t.id}</b><span>${t.setting} · ${t.yrs} yrs</span><button class="btn sec sm full" data-act="interview" data-i="${i}">Interview</button></div></div>`}).join('')}</div>
+ ${lineage(c)}
+ <div class="card-h mt"><h3>Meet the panel</h3>${chip(fmt(c.real)+' physicians · '+fmt(c.real)+' digital twins')}</div>
+ <div class="ft">${[0,1,2,3,4,5].map(i=>{const t=twinAt(c,i);return `<div class="ftc anim fade" style="transition-delay:${i*70}ms"><div class="ph split">${face(t.id)}<span class="twc tw">${face(t.id)}</span><span class="sl"></span><span class="tg a">Physician</span><span class="tg b">Twin</span></div><div class="bd"><b>${t.id}</b><span>${t.setting} · ${t.yrs} yrs</span><button class="btn sec sm full" data-act="interview" data-i="${i}">Interview twin</button></div></div>`}).join('')}</div>
  <div class="g-2 mt"><div class="card"><h3>Composition</h3>${comp(c).map(([t,ls,vs],gi)=>`<div class="cb"><div class="sub-h">${t}</div><div class="track md">${vs.map((v,i)=>`<i class="anim w" style="--w:${v}%;background:${TINTS[i]};transition-delay:${gi*140+i*70}ms"></i>`).join('')}</div><div class="cb-l">${ls.map((l,i)=>`<span><i class="lg" style="background:${TINTS[i]}"></i>${l}<b>${vs[i]}%</b></span>`).join('')}</div></div>`).join('')}</div>
  <div class="card"><h3>Survey coverage</h3>${TOPICS.map((t,i)=>`<div class="hb"><div>${t}</div><div class="hb-t"><i class="anim w ${cv[i]<40?'low':''}" style="--w:${cv[i]}%;transition-delay:${i*80}ms"></i></div><div class="hb-v">${num(cv[i],{suf:'%'})}</div></div>`).join('')}</div></div>`}
 function updateAud(){const c=coh(S.cohortId);if(!c||!$('#aR'))return;const m=S.aud.mode;
@@ -773,16 +838,18 @@ function updateAud(){const c=coh(S.cohortId);if(!c||!$('#aR'))return;const m=S.a
 
 /* ---------- studies ---------- */
 const qN=q=>q.m==='full'?coh(S.studyCohort).real:q.m==='partial'?Math.min(q.n,coh(S.studyCohort).real):0;
-function qResp(q){const n=qN(q),N=S.studyN;if(q.checking)return{r:0,s:0};if(q.src==='real')return{r:n,s:0};if(q.src==='blend')return{r:n,s:Math.max(0,N-n)};return{r:0,s:N}}
+function qResp(q){const R=coh(S.studyCohort).real,s=qN(q),N=Math.max(S.studyN,R);if(q.checking)return{s:0,d:0,c:0};
+ if(q.src==='svy')return{s,d:0,c:0};if(q.src==='twin')return{s,d:R-s,c:0};return{s,d:R-s,c:N-R}}
+const qDis=q=>{const s=qN(q),R=coh(S.studyCohort).real;return[...(s===0?['svy']:[]),...(s>=R?['twin']:[])]};
 function mchip(q){
- if(q.checking)return `<span class="mc"><svg viewBox="0 0 36 14"><path pathLength="1" d="${pulse(1,36,14)}"/></svg>Checking survey data</span>`;
- if(q.m==='full')return `<span class="mc full"><i></i>In survey data · ${q.ref} · n ${fmt(qN(q))}</span>`;
- if(q.m==='partial')return `<span class="mc part"><i></i>Partial match · ${q.ref} · n ${fmt(qN(q))}</span>`;
- return `<span class="mc none"><i></i>Not in survey data</span>`}
-function qrow(q,i){const dis=q.m==='none'?['real','blend']:[];
+ if(q.checking)return `<span class="mc"><svg viewBox="0 0 36 14"><path pathLength="1" d="${pulse(1,36,14)}"/></svg>Checking past surveys</span>`;
+ if(q.m==='full')return `<span class="mc full"><i></i>Already answered · ${q.ref} · n ${fmt(qN(q))}</span>`;
+ if(q.m==='partial')return `<span class="mc part"><i></i>Partly answered · ${q.ref} · n ${fmt(qN(q))}</span>`;
+ return `<span class="mc none"><i></i>Not asked before</span>`}
+function qrow(q,i){
  return `<div class="qrow" id="q${i}"><div class="qn">Q${i+1}</div><div><div class="qtext">${esc(q.t)}</div>${mchip(q)}</div>
- <div class="qside">${q.checking?'<div style="height:34px"></div>':seg('qsrc',[['real','Real'],['blend','Blend'],['syn','Synthetic']],q.src,'sm full',dis,recSrc(q.m),`data-i="${i}"`)}
- <div class="track"><i class="anim w real qr"></i><i class="anim w syn qs"></i></div><div class="mini-n"><span class="qrn"></span><span class="qsn"></span></div></div></div>`}
+ <div class="qside">${q.checking?'<div style="height:34px"></div>':seg('qsrc',LAY,q.src,'sm full',qDis(q),recSrc(q.m),`data-i="${i}"`)}
+ <div class="track"><i class="anim w real qr"></i><i class="anim w dig qd"></i><i class="anim w syn qs"></i></div><div class="mini-n"><span class="qrn"></span><span class="qdn"></span><span class="qsn"></span></div></div></div>`}
 function stim(){
  if(S.mode==='message')return `<div class="card mt"><h3>Messages</h3>${MSGS.map(([k,t,d])=>`<div class="msg"><span class="kbox">${k}</span><div><b style="color:var(--navy)">${t}</b><div>${d}</div></div></div>`).join('')}</div>`;
  if(S.mode==='tpp')return `<div class="card mt flush"><div class="card-h" style="padding:20px 24px 0"><h3>Profile attributes</h3></div><table class="tbl"><thead><tr><th>Attribute</th><th>Level 1</th><th>Level 2</th><th>Level 3</th></tr></thead><tbody>
@@ -793,129 +860,131 @@ function rStudy(){const c=coh(S.studyCohort);
  return head('New study',1,`<button class="btn" data-act="run">${ICO.live}Run live session</button>`)+
  `<div class="modes">${MODES.map(([k,l])=>`<button class="mode ${k===S.mode?'on':''}" data-act="mode" data-v="${k}">${ICO[k]}<span>${l}</span></button>`).join('')}</div>
  <div class="g-st"><div>
-  <div class="card aud-strip"><div class="as-l"><div class="stack">${[0,1,2,3].map(k=>av(twinAt(c,k).id)).join('')}</div><b>${c.name}</b>${chip(c.market)}${chip(fmt(c.real)+' verified physicians')}</div><button class="btn ghost" data-act="nav" data-to="audiences">Change</button></div>
+  <div class="card aud-strip"><div class="as-l"><div class="stack">${[0,1,2,3].map(k=>av(twinAt(c,k).id)).join('')}</div><b>${c.name}</b>${chip(c.market)}${chip(fmt(c.real)+' surveyed physicians')}</div><button class="btn ghost" data-act="nav" data-to="audiences">Change</button></div>
   ${stim()}
-  <div class="card mt"><div class="card-h"><h3>Questions</h3><div class="legend"><span>${leg('r')}Real</span><span>${leg('s')}Synthetic</span></div></div>
+  <div class="card mt"><div class="card-h"><h3>Questions</h3>${legend3()}</div>
    <div id="qlist">${S.questions.map(qrow).join('')}</div>
    <div class="addq"><input class="field" id="newq" placeholder="Add a question" data-enter="addQ" aria-label="Add a question"><button class="btn sec" data-act="addQ">Add</button></div></div>
  </div>
  <div class="card sticky"><h3>Source plan</h3>
-  <div class="sl-h"><span>Respondents per question</span><b id="pN">${fmt(S.studyN)}</b></div>
-  <input type="range" min="100" max="1500" step="50" value="${S.studyN}" data-in="studyN" aria-label="Respondents per question">
-  <div class="track big"><i id="pBR" class="anim w real"></i><i id="pBY" class="anim w syn"></i></div>
-  <div class="nums"><div><label>${leg('r')}Real responses</label><b id="pR">0</b></div><div><label>${leg('s')}Synthetic</label><b id="pY">0</b></div></div>
-  <div class="plan-rows"><div class="pr"><span>From survey data</span><b id="pc-real">0</b></div><div class="pr"><span>Real, expanded</span><b id="pc-blend">0</b></div><div class="pr"><span>Synthetic</span><b id="pc-syn">0</b></div><div class="pr"><span>Real share</span><b id="pShare">0</b></div></div>
+  <div class="sl-h"><span>Sample with cohort twins</span><b id="pN">${fmt(S.studyN)}</b></div>
+  <input type="range" min="100" max="1500" step="50" value="${S.studyN}" data-in="studyN" aria-label="Sample with cohort twins">
+  <div class="track big"><i id="pBR" class="anim w real"></i><i id="pBD" class="anim w dig"></i><i id="pBY" class="anim w syn"></i></div>
+  <div class="nums n3"><div><label>${leg('r')}Survey</label><b id="pR">0</b></div><div><label>${leg('d')}Digital twin</label><b id="pD">0</b></div><div><label>${leg('s')}Cohort twin</label><b id="pY">0</b></div></div>
+  <div class="plan-rows"><div class="pr"><span>Survey answers only</span><b id="pc-svy">0</b></div><div class="pr"><span>Digital twins fill gaps</span><b id="pc-twin">0</b></div><div class="pr"><span>Expanded with cohort twins</span><b id="pc-exp">0</b></div><div class="pr"><span>Answers from real physicians</span><b id="pShare">0</b></div></div>
   <button class="btn full" data-act="run">${ICO.live}Run live session</button>
  </div></div>`}
-function planTotals(){let R=0,Y=0;S.questions.forEach(q=>{const x=qResp(q);R+=x.r;Y+=x.s});return{R,Y}}
-function updatePlan(){if(!$('#pR'))return;const sc=Math.max(S.studyN,...S.questions.map(qN));const cnt={real:0,blend:0,syn:0};
- S.questions.forEach((q,i)=>{const row=$('#q'+i);const {r,s}=qResp(q);if(!q.checking)cnt[q.src]++;if(!row)return;
-  row.querySelector('.qr').style.setProperty('--w',r/sc*100+'%');row.querySelector('.qs').style.setProperty('--w',s/sc*100+'%');
-  row.querySelector('.qrn').innerHTML=`${leg('r')}${fmt(r)}`;row.querySelector('.qsn').innerHTML=`${leg('s')}${fmt(s)}`;
+function planTotals(){let A=0,D=0,C=0;S.questions.forEach(q=>{const x=qResp(q);A+=x.s;D+=x.d;C+=x.c});return{A,D,C}}
+function updatePlan(){if(!$('#pR'))return;const R=coh(S.studyCohort).real,sc=Math.max(S.studyN,R);const cnt={svy:0,twin:0,exp:0};
+ S.questions.forEach((q,i)=>{const row=$('#q'+i);const x=qResp(q);if(!q.checking)cnt[q.src]++;if(!row)return;
+  row.querySelector('.qr').style.setProperty('--w',x.s/sc*100+'%');row.querySelector('.qd').style.setProperty('--w',x.d/sc*100+'%');row.querySelector('.qs').style.setProperty('--w',x.c/sc*100+'%');
+  row.querySelector('.qrn').innerHTML=`${leg('r')}${fmt(x.s)}`;row.querySelector('.qdn').innerHTML=`${leg('d')}${fmt(x.d)}`;row.querySelector('.qsn').innerHTML=`${leg('s')}${fmt(x.c)}`;
   row.querySelectorAll('[data-act=qsrc]').forEach(b=>b.classList.toggle('on',b.dataset.v===q.src))});
- const {R,Y}=planTotals(),T=R+Y||1;setNum('#pR',R);setNum('#pY',Y);setNum('#pShare',R/T*100,0,'','%');['real','blend','syn'].forEach(k=>setNum('#pc-'+k,cnt[k]));
- $('#pBR').style.setProperty('--w',R/T*100+'%');$('#pBY').style.setProperty('--w',Y/T*100+'%');$('#pN').textContent=fmt(S.studyN)}
+ const {A,D,C}=planTotals(),T=A+D+C||1;setNum('#pR',A);setNum('#pD',D);setNum('#pY',C);setNum('#pShare',A/T*100,0,'','%');Object.keys(cnt).forEach(k=>setNum('#pc-'+k,cnt[k]));
+ $('#pBR').style.setProperty('--w',A/T*100+'%');$('#pBD').style.setProperty('--w',D/T*100+'%');$('#pBY').style.setProperty('--w',C/T*100+'%');$('#pN').textContent=fmt(sc)}
 function addQ(){const inp=$('#newq'),t=inp.value.trim();if(!t)return;inp.value='';
- const q={t,checking:true,m:'none',src:'syn'};S.questions.push(q);const i=S.questions.length-1;
+ const q={t,checking:true,m:'none',src:'twin'};S.questions.push(q);const i=S.questions.length-1;
  $('#qlist').insertAdjacentHTML('beforeend',qrow(q,i));animate($('#q'+i));updatePlan();
- later(()=>{if(/prescrib|share|patients|volume|currently|use |using/i.test(t)){q.m='full';q.ref=`Q${12+i*3} · Wave 3`}
-  else if(/message|dos|switch|barrier|concern|prefer|persuad/i.test(t)){q.m='partial';q.ref=`Q${18+i*2} · Wave 2`;q.n=150+Math.round(Math.random()*250)}
+ later(()=>{if(/prescrib|share|patients|volume|currently|use |using|brand|barrier/i.test(t)){q.m='full';q.ref=`Q${12+i*3} · Wave 1`}
+  else if(/message|dos|switch|concern|prefer|persuad|oral|pill/i.test(t)){q.m='partial';q.ref=`Q${18+i*2} · Wave 1`;q.n=40+Math.round(Math.random()*80)}
   else q.m='none';q.src=recSrc(q.m);q.checking=false;const el=$('#q'+i);if(!el)return;el.outerHTML=qrow(q,i);const ne=$('#q'+i);ne.classList.add('flash');animate(ne);updatePlan()},1500)}
 
 /* ---------- live session ---------- */
-function run(){const c=coh(S.studyCohort),{R,Y}=planTotals(),share=R/((R+Y)||1),NT=18,nr=Math.round(NT*share);
- const tiles=Array.from({length:NT},(_,i)=>({t:twinAt(c,i+10),g:i>=nr}));
+function run(){const c=coh(S.studyCohort),R=c.real,{A,D,C}=planTotals(),NT=18,nc=Math.round(NT*C/((A+D+C)||1));
+ const tiles=Array.from({length:NT},(_,i)=>({t:twinAt(c,i+10),g:i>=NT-nc}));
  const r=rng('live'+S.questions.length);tiles.sort(()=>r()-.5);
  const o=document.createElement('div');o.className='live dark';
  o.innerHTML=`<div class="live-h"><div class="l"><span class="recd"><i></i>Live session</span><b>${c.name}</b><span>${c.market} · ${S.questions.length} questions</span></div><button class="btn lt" id="skip">Skip to results</button></div>
  <div class="live-b"><div><div class="prog">${S.questions.map(()=>'<i></i>').join('')}</div><div class="lq"><div class="lqn" id="lqn"></div><h2 id="lqt"></h2></div>
- <div class="lgal">${tiles.map((x,i)=>`<div class="lt ${x.g?'gh':''}" id="lt${i}"><div class="ph">${face(x.t.id)}</div><div class="nb"><span>${x.g?'Synthetic':x.t.id}</span><svg viewBox="0 0 28 12"><path pathLength="1" d="${pulse(1,28,12)}"/></svg></div></div>`).join('')}</div></div>
- <div class="tal"><h3 id="talh">Responses</h3><div class="n" id="taln">0</div><div id="talr"></div><div class="legend"><span>${leg('r')}Real</span><span>${leg('s')}Synthetic</span></div></div></div>`;
+ <div class="lgal">${tiles.map((x,i)=>`<div class="lt ${x.g?'gh':''}" id="lt${i}"><span class="bdg ${x.g?'c':''}">${x.g?'Cohort twin':'Survey'}</span><div class="ph">${face(x.t.id)}</div><div class="nb"><span>${x.g?'Synthetic':x.t.id}</span><svg viewBox="0 0 28 12"><path pathLength="1" d="${pulse(1,28,12)}"/></svg></div></div>`).join('')}</div></div>
+ <div class="tal"><h3 id="talh">Responses</h3><div class="n" id="taln">0</div><div id="talr"></div><div class="legend"><span>${leg('r')}Survey</span><span>${leg('d')}Twin</span><span>${leg('s')}Cohort</span></div></div></div>`;
  document.body.append(o);document.body.style.overflow='hidden';
- const gen=GEN,fin=()=>{if(gen!==GEN&&!o.isConnected)return;clearTimers();o.remove();document.body.style.overflow='';S.view='blend';go('results')};
+ const gen=GEN,fin=()=>{if(gen!==GEN&&!o.isConnected)return;clearTimers();o.remove();document.body.style.overflow='';S.view='exp';go('results')};
  o.querySelector('#skip').onclick=fin;
  const QD=2300;
  S.questions.forEach((q,qi)=>later(()=>{
-  const L=LIVEQ[qi]||LIVEQ_GEN,src=q.src,prog=o.querySelectorAll('.prog i');
+  const L=LIVEQ[qi]||LIVEQ_GEN,x=qResp(q),N=(x.s+x.d+x.c)||1,prog=o.querySelectorAll('.prog i'),rq=rng('q'+qi);
   prog.forEach((p,j)=>{p.className=j<qi?'done':j===qi?'on':''});
-  o.querySelector('#lqn').textContent=`Q${qi+1} · ${src==='real'?'From survey data':src==='blend'?'Real + synthetic':'Synthetic'}`;
+  o.querySelector('#lqn').textContent=`Q${qi+1} · `+[x.s?'Survey answers':'',x.d?'Digital twins':'',x.c?'Cohort twins':''].filter(Boolean).join(' + ');
   const h=o.querySelector('#lqt');h.style.opacity=0;later(()=>{h.textContent=q.t;h.style.opacity=1},150);
-  const act=tiles.map((x,i)=>({...x,i})).filter(x=>src==='blend'||(src==='real'?!x.g:x.g));
-  tiles.forEach((x,i)=>o.querySelector('#lt'+i).classList.toggle('dim',!act.some(a=>a.i===i)));
-  const N=src==='real'?qN(q):src==='syn'?S.studyN:Math.max(qN(q),S.studyN),rs=src==='real'?1:src==='syn'?0:qN(q)/N;
-  const cnt=L.o.map(()=>({r:0,s:0}));
-  o.querySelector('#talr').innerHTML=L.o.map(([l],k)=>`<div class="tr"><div class="l"><span>${l}</span><b id="tv${k}">0%</b></div><div class="t"><i class="r" id="tr${k}" style="width:0"></i><i class="s" id="ts${k}" style="width:0"></i></div></div>`).join('');
+  tiles.forEach((t,i)=>{t.k=t.g?(x.c?'c':''):(rq()<x.s/R?'v':(x.d?'d':''));const el=o.querySelector('#lt'+i);el.classList.toggle('dim',!t.k);
+   el.querySelector('.ph').classList.toggle('tw',t.k==='d');if(!t.g){const b=el.querySelector('.bdg');b.className='bdg '+(t.k==='d'?'d':'');b.textContent=t.k==='d'?'Digital twin':'Survey answer'}});
+  const act=tiles.map((t,i)=>({...t,i})).filter(t=>t.k);
+  const cnt=L.o.map(()=>({a:0,d:0,c:0}));
+  o.querySelector('#talr').innerHTML=L.o.map(([l],k)=>`<div class="tr"><div class="l"><span>${l}</span><b id="tv${k}">0%</b></div><div class="t"><i class="r" id="tr${k}" style="width:0"></i><i class="d" id="td${k}" style="width:0"></i><i class="s" id="ts${k}" style="width:0"></i></div></div>`).join('');
   const K=9;
   for(let k=0;k<K;k++)later(()=>{
    const a=act[Math.floor(Math.random()*act.length)];if(!a)return;const el=o.querySelector('#lt'+a.i);
    let u=Math.random(),oi=0;for(;oi<L.o.length-1;oi++){u-=L.o[oi][1];if(u<0)break}
-   const said=Math.random()<.3?L.x[Math.floor(Math.random()*L.x.length)]:L.o[oi][0];
-   el.classList.add('on');const b=document.createElement('div');b.className='say'+(a.g?' gh':'');b.textContent=said;el.append(b);
+   const said=a.k!=='v'&&Math.random()<.3?L.x[Math.floor(Math.random()*L.x.length)]:L.o[oi][0];
+   el.classList.add('on');const b=document.createElement('div');b.className='say '+(a.k==='c'?'gh':a.k);b.textContent=said;el.append(b);
    setTimeout(()=>{el.classList.remove('on');b.remove()},1700);
-   const done=(k+1)/K;L.o.forEach((x,j)=>{cnt[j].r=x[1]*rs*done*N*(.85+Math.random()*.3);cnt[j].s=x[1]*(1-rs)*done*N*(.85+Math.random()*.3)});
-   const tot=cnt.reduce((s,x)=>s+x.r+x.s,0)||1;
-   cnt.forEach((x,j)=>{o.querySelector('#tr'+j).style.width=x.r/tot*100+'%';o.querySelector('#ts'+j).style.width=x.s/tot*100+'%';o.querySelector('#tv'+j).textContent=Math.round((x.r+x.s)/tot*100)+'%'});
+   const done=(k+1)/K;L.o.forEach((y,j)=>{const f=()=>y[1]*done*(.85+Math.random()*.3);cnt[j].a=x.s*f();cnt[j].d=x.d*f();cnt[j].c=x.c*f()});
+   const tot=cnt.reduce((s,y)=>s+y.a+y.d+y.c,0)||1;
+   cnt.forEach((y,j)=>{o.querySelector('#tr'+j).style.width=y.a/tot*100+'%';o.querySelector('#td'+j).style.width=y.d/tot*100+'%';o.querySelector('#ts'+j).style.width=y.c/tot*100+'%';o.querySelector('#tv'+j).textContent=Math.round((y.a+y.d+y.c)/tot*100)+'%'});
    setNum(o.querySelector('#taln'),Math.round(N*done));
   },220+k*(QD-500)/K);
  },qi*QD));
  later(fin,S.questions.length*QD+500)}
 
 /* ---------- results ---------- */
-function unitChart(s,N){const per=N<300?2:5;
- const cols=RES.dist.real.map((r,i)=>{const a=s*r,b=(1-s)*RES.dist.syn[i],t=a+b,rd=Math.round(a/100*N/per),sd=Math.round(b/100*N/per);return{t,rd,sd}});
- return `<div class="uc">${cols.map((c,i)=>`<button class="ucc ${i===S.opt?'on':''}" data-act="opt" data-v="${i}" aria-label="${DIST_L[i]}"><span class="ucv">${num(c.t,{suf:'%'})}</span><span class="ud">${Array.from({length:c.rd+c.sd},(_,k)=>`<i class="${k<c.rd?'r':'s'}" style="transition-delay:${i*90+k*7}ms"></i>`).join('')}</span></button>`).join('')}</div>
+const NODATA=`<div class="nodata">${ICO.search}<b>Not asked in past surveys</b><button class="btn sec sm" data-act="view" data-v="twin">Ask the digital twins</button></div>`;
+function unitChart(L){const per=L.n<300?2:5,D=RES.dist;
+ const cols=D.svy.map((_,i)=>{const a=L.s/L.n*D.svy[i],b=L.d/L.n*D.twin[i],cc=L.c/L.n*D.coh[i];return{t:a+b+cc,a:Math.round(a/100*L.n/per),b:Math.round(b/100*L.n/per),c:Math.round(cc/100*L.n/per)}});
+ return `<div class="uc">${cols.map((c,i)=>`<button class="ucc ${i===S.opt?'on':''}" data-act="opt" data-v="${i}" aria-label="${DIST_L[i]}"><span class="ucv">${num(c.t,{suf:'%'})}</span><span class="ud">${Array.from({length:c.a+c.b+c.c},(_,k)=>`<i class="${k<c.a?'r':k<c.a+c.b?'d':'s'}" style="transition-delay:${i*90+k*7}ms"></i>`).join('')}</span></button>`).join('')}</div>
  <div class="ucl">${DIST_L.map((l,i)=>`<span class="${i===S.opt?'on':''}">${l}</span>`).join('')}</div>`}
-function voices(){const v=S.view,c=coh(S.studyCohort);const list=VOX[S.opt].filter((x,k)=>v==='blend'||(v==='real'?x[1]==='g':x[1]==='x'));const use=list.length?list:VOX[S.opt].slice(0,1);
- return use.map((x,k)=>{const g=v==='syn'||(v==='blend'&&x[1]==='x');const t=twinAt(c,40+S.opt*3+k);
-  return `<div class="vq">${av(t.id,'',g)}<div><p>“${x[0]}”</p><div class="meta"><b>${g?'Synthetic twin':t.id}</b>${srcTag(x[1],x[2])}</div></div></div>`}).join('')}
-function rankChart(eff){if(S.view==='real')return `<div class="nodata">${ICO.search}<b>Not in survey data</b><button class="btn sec sm" data-act="view" data-v="blend">Show blended</button></div>`;const rows=RES.msgs.map(m=>({...m,a:0,b:m.syn,v:m.syn})).sort((x,y)=>y.v-x.v);
+function voices(){const v=S.view,c=coh(S.studyCohort),ok={svy:'v',twin:'vg',exp:'vgx'}[v];const use=VOX[S.opt].filter(x=>ok.includes(x[1]));
+ return use.map((x,k)=>{const t=twinAt(c,40+S.opt*3+k);
+  return `<div class="vq">${x[1]==='x'?av(t.id,'',true):av(t.id,x[1]==='g'?'tw':'')}<div><p>“${x[0]}”</p><div class="meta"><b>${x[1]==='x'?'Cohort twin':x[1]==='g'?'Twin of '+t.id:t.id}</b>${srcTag(x[1],x[2])}</div></div></div>`}).join('')}
+function rankChart(L){if(!L.d)return NODATA;const R=coh(S.studyCohort).real,dw=R/(R+L.c),eff=.7*R+.4*L.c;
+ const rows=RES.msgs.map(m=>({...m,a:dw*m.twin,b:(1-dw)*m.coh,v:dw*m.twin+(1-dw)*m.coh})).sort((x,y)=>y.v-x.v);
  return rows.map((m,i)=>{const p=m.v/100,ci=1.96*Math.sqrt(p*(1-p)/eff)*100;
-  return `<div class="rk"><span class="kbox ${i?'o':''}">${m.k}</span><div><div class="rk-t">${m.t}</div><div class="rk-track"><div class="anim w" style="--w:${m.v}%;transition-delay:${i*110}ms"><i class="real" style="width:${m.a/m.v*100}%"></i><i class="syn" style="width:${m.b/m.v*100}%"></i></div><span class="ci anim fade" style="left:${m.v-ci}%;width:${2*ci}%;transition-delay:${900+i*110}ms"></span></div></div><div class="rk-v">${num(m.v,{suf:'%'})}</div></div>`}).join('')}
-function heat(v){const sh=v==='real'?0:v==='syn'?3:1;
+  return `<div class="rk"><span class="kbox ${i?'o':''}">${m.k}</span><div><div class="rk-t">${m.t}</div><div class="rk-track"><div class="anim w" style="--w:${m.v}%;transition-delay:${i*110}ms"><i class="dig" style="width:${m.a/m.v*100}%"></i><i class="syn" style="width:${m.b/m.v*100}%"></i></div><span class="ci anim fade" style="left:${m.v-ci}%;width:${2*ci}%;transition-delay:${900+i*110}ms"></span></div></div><div class="rk-v">${num(m.v,{suf:'%'})}</div></div>`}).join('')}
+function heat(L){if(!L.d)return NODATA;const sh=L.c?1:0;
  return `<table class="heat"><thead><tr><th></th>${['Community','Academic','Target list'].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${RES.msgs.map((m,r)=>`<tr><td class="lbl"><span class="kbox">${m.k}</span>${m.t}</td>${RES.seg[m.k].map((x,ci)=>{const val=x+((r+ci)%2?sh:-sh);const a=Math.max(.08,Math.min(1,(val-38)/40));
   return `<td class="anim fade" style="background:rgba(0,51,102,${a.toFixed(2)});color:${a>.5?'#fff':'var(--navy)'};transition-delay:${(r*3+ci)*45}ms">${val}%</td>`}).join('')}</tr>`).join('')}</tbody></table>`}
-function dumb(){const W=560,rh=50,t=10,L=190,Rr=480,H=t+RES.qs.length*rh+30,x=v=>L+v/100*(Rr-L);
+function dumb(){const W=560,rh=50,t=10,L=200,Rr=480,H=t+RES.qs.length*rh+30,x=v=>L+v/100*(Rr-L);
  let g=[0,25,50,75,100].map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="${t}" y2="${H-26}" class="grid"/><text x="${x(v)}" y="${H-6}" class="ax" text-anchor="middle">${v}%</text>`).join('');
- g+=RES.qs.map((q,i)=>{const y=t+i*rh+rh/2,r=q.real,s=q.syn;
-  return `<text x="0" y="${y+5}" class="dl">${q.q}</text>${r!=null?`<line x1="${x(r)}" x2="${x(s)}" y1="${y}" y2="${y}" class="dline anim fade" style="transition-delay:${700+i*90}ms"/><circle cx="${x(r)}" cy="${y}" r="8" class="dr anim pop" style="transition-delay:${i*90}ms"/>`:''}<circle cx="${x(s)}" cy="${y}" r="8" fill="url(#hp)" class="ds anim pop" style="transition-delay:${300+i*90}ms"/><text x="${W}" y="${y+5}" text-anchor="end" class="dv">${r!=null?r:'—'} · ${s}</text>`}).join('');
+ g+=RES.qs.map((q,i)=>{const y=t+i*rh+rh/2,r=q.svy,s=q.twin;
+  return `<text x="0" y="${y+5}" class="dl">${q.q}</text><line x1="${x(r)}" x2="${x(s)}" y1="${y}" y2="${y}" class="dline anim fade" style="transition-delay:${700+i*90}ms"/><circle cx="${x(r)}" cy="${y}" r="8" class="dr anim pop" style="transition-delay:${i*90}ms"/><circle cx="${x(s)}" cy="${y}" r="8" class="dt anim pop" style="transition-delay:${300+i*90}ms"/><text x="${W}" y="${y+5}" text-anchor="end" class="dv">${r} · ${s}</text>`}).join('');
  return `<svg viewBox="0 0 ${W} ${H}" class="dumb">${g}</svg>`}
 function drivers(s){const mx=.6;const rows=DRV.map(([l,r,y])=>[l,s*r+(1-s)*y]).sort((a,b)=>b[1]-a[1]);
  return `<div class="drv">${rows.map(([l,v],i)=>`<div class="dr-r"><span>${l}</span><div class="dr-t"><div class="anim w ${v<0?'neg':''}" style="--w:${Math.abs(v)/mx*50}%;transition-delay:${i*60}ms"><i class="real" style="flex:${s}"></i><i class="syn" style="flex:${1-s}"></i></div></div><b>${v>0?'+':''}${Math.round(v*100)}</b></div>`).join('')}</div>`}
-function brandM(s){return `<table class="bm"><thead><tr><th></th>${BR.map(b=>`<th>${b.replace('Brand ','')}</th>`).join('')}<th>Leader</th></tr></thead><tbody>${BRM.map(([a,vs],ri)=>{const top=Math.max(...vs),li=vs.indexOf(top);return `<tr><td class="lbl">${a}</td>${vs.map((v,ci)=>`<td class="${ci===li?'top':''}"><i class="anim pop ${s?'':'s'}" style="--d:${8+v*.45}px;transition-delay:${(ri*5+ci)*30}ms"></i></td>`).join('')}<td class="ld">${BR[li].replace('Brand ','')} · ${num(top,{suf:'%'})}</td></tr>`}).join('')}</tbody></table>`}
-function rRes(){const v=S.view,K=RKf(v),c=coh(S.studyCohort),ds=K.ds;
+function brandM(){return `<table class="bm"><thead><tr><th></th>${BR.map(b=>`<th>${b.replace('Brand ','')}</th>`).join('')}<th>Leader</th></tr></thead><tbody>${BRM.map(([a,vs],ri)=>{const top=Math.max(...vs),li=vs.indexOf(top);return `<tr><td class="lbl">${a}</td>${vs.map((v,ci)=>`<td class="${ci===li?'top':''}"><i class="anim pop" style="--d:${8+v*.45}px;transition-delay:${(ri*5+ci)*30}ms"></i></td>`).join('')}<td class="ld">${BR[li].replace('Brand ','')} · ${num(top,{suf:'%'})}</td></tr>`}).join('')}</tbody></table>`}
+function rRes(){const v=S.view,K=RKf(v),c=coh(S.studyCohort),R=c.real,ds=R/(R+K.c);
  return head('Oral option message test',1,`<button class="btn sec" data-act="nav" data-to="field">Validate with real HCPs</button><button class="btn" data-act="nav" data-to="reports">Export</button>`,[`${c.name} · ${c.market}`,'Obesity','7 Dec 2026'].map(chip).join(''))+
- `<div class="toolbar">${seg('view',[['real','Real'],['blend','Blended'],['syn','Synthetic']],v)}<div class="legend"><span>${leg('r')}Real</span><span>${leg('s')}Synthetic</span></div></div>
- <div class="kpis">${kpi('Respondents',K.n,{},`<i class="anim w real" style="--w:${K.r/K.n*100}%"></i><i class="anim w syn" style="--w:${K.s/K.n*100}%"></i>`)}${kpi('Effective n',K.eff)}${kpi('Margin of error',moeOf(K.eff),{dec:1,pre:'±',suf:'%'})}${kpi('Real–synthetic agreement',.93,{dec:2})}</div>
- <div class="g-75"><div class="card"><div class="card-h"><h3>Likelihood to prescribe</h3>${chip(`Q1 · 1 square = ${K.n<300?2:5} physicians`)}</div>${unitChart(ds,K.n)}<div class="vs" id="vs">${voices()}</div></div>
- <div class="card" id="rkc"><div class="card-h"><h3>Message ranking</h3>${chip('Q2 · Top-2 persuasive')}</div>${rankChart(.4*Math.max(S.studyN,c.real))}</div></div>
+ `<div class="toolbar">${seg('view',VIEWS,v)}${legend3()}</div>
+ <div class="kpis">${kpi('Respondents',K.n,{},`<i class="anim w real" style="--w:${K.s/K.n*100}%"></i><i class="anim w dig" style="--w:${K.d/K.n*100}%"></i><i class="anim w syn" style="--w:${K.c/K.n*100}%"></i>`)}${kpi('Effective n',K.eff)}${kpi('Margin of error',moeOf(K.eff),{dec:1,pre:'±',suf:'%'})}${kpi('Twin–survey agreement',.93,{dec:2})}</div>
+ <div class="g-75"><div class="card"><div class="card-h"><h3>Likelihood to prescribe</h3>${chip(`Q1 · 1 square = ${K.n<300?2:5} physicians`)}</div>${unitChart(K)}<div class="vs" id="vs">${voices()}</div></div>
+ <div class="card" id="rkc"><div class="card-h"><h3>Message ranking</h3>${chip('Q2 · Top-2 persuasive')}</div>${rankChart(K)}</div></div>
  <div class="g-2 mt"><div class="card" id="drc"><div class="card-h"><h3>What drives treatment choice</h3>${chip('MaxDiff · 20 attributes')}</div>${drivers(ds)}</div>
- <div class="card"><div class="card-h"><h3>Best performer by attribute</h3>${chip('Q21 · Share naming brand')}</div>${brandM(v!=='syn')}</div></div>
- <div class="g-2 mt"><div class="card"><div class="card-h"><h3>By practice setting</h3>${chip('Q2 · Top-2 persuasive')}</div>${heat(v)}</div>
- <div class="card"><div class="card-h"><h3>Real vs synthetic</h3><div class="legend"><span>${leg('r')}Real</span><span>${leg('s')}Synthetic</span></div></div>${dumb()}</div></div>
+ <div class="card"><div class="card-h"><h3>Best performer by attribute</h3>${chip('Q21 · Share naming brand')}</div>${brandM()}</div></div>
+ <div class="g-2 mt"><div class="card"><div class="card-h"><h3>By practice setting</h3>${chip('Q2 · Top-2 persuasive')}</div>${heat(K)}</div>
+ <div class="card" id="dbc"><div class="card-h"><h3>Survey vs digital twin</h3><div class="legend"><span>${leg('r')}Survey answer</span><span>${leg('d')}Twin prediction</span></div></div>${dumb()}</div></div>
  <div class="card-h mt"><h3>Voices from the panel</h3></div>
- <div class="g-3">${VERB.map((b,i)=>{const g=b.s==='x'&&v!=='real';return `<div class="card voice-c anim fade" style="transition-delay:${i*120}ms"><div class="who">${av(b.id,'',g)}<div><b>${g?'Synthetic twin':b.id}</b><span>${role(c)}</span></div></div><blockquote>“${b.q}”</blockquote><div class="ft2">${srcTag(b.s,b.ref)}<button class="btn sec sm" data-act="followup" data-id="${b.id}">Follow up</button></div></div>`}).join('')}</div>`}
+ <div class="g-3">${VPICK[v].map((k,i)=>{const b=VERB[k],t=b.s==='x';return `<div class="card voice-c anim fade" style="transition-delay:${i*120}ms"><div class="who">${t?av(b.id,'',true):av(b.id,b.s==='g'?'tw':'')}<div><b>${t?'Cohort twin':b.s==='g'?'Twin of '+b.id:b.id}</b><span>${role(c)}</span></div></div><blockquote>“${b.q}”</blockquote><div class="ft2">${srcTag(b.s,b.ref)}${t?'':`<button class="btn sec sm" data-act="followup" data-id="${b.id}">Interview twin</button>`}</div></div>`}).join('')}</div>`}
 
 /* ---------- interview ---------- */
 function rInt(){const c=coh(S.studyCohort);if(!S.twin)S.twin={...twinAt(c,0),waves:3};const t=S.twin,tc=coh(t.coh);
  return `<button class="btn ghost back" data-act="nav" data-to="studies">${ICO.back}Studies</button>`+
  head('Twin interview',1,`<button class="btn sec" data-act="resetChat">New interview</button>`)+
  `<div class="iv"><div>
-  <div class="stage" id="stage"><div class="stt"><span><i></i>Live</span><span>Physician twin</span></div>
-   <div class="st-pf">${face(t.id)}</div><svg class="voice" viewBox="0 0 400 60" preserveAspectRatio="none"><path id="vpath" d="M0 30H400"/></svg>
-   <div class="plate"><b>${t.id}</b><span>${role(tc)} · ${t.setting} · ${t.yrs} yrs · ${t.pts} obesity patients/mo</span></div></div>
+  <div class="stage" id="stage"><div class="plate-src">${av(t.id,'sm')}<span>Built from ${fmt(t.ans)} survey answers</span></div><div class="stt"><span><i></i>Live</span><span>Digital twin</span></div>
+   <div class="st-pf tw">${face(t.id)}</div><svg class="voice" viewBox="0 0 400 60" preserveAspectRatio="none"><path id="vpath" d="M0 30H400"/></svg>
+   <div class="plate"><b>Twin of ${t.id}</b><span>${role(tc)} · ${t.setting} · ${t.yrs} yrs · ${t.pts} obesity patients/mo</span></div></div>
   <div class="card trn"><div class="log" id="log"></div><div class="prompts" id="prompts"></div>
-   <div class="composer"><input class="field" id="chatIn" placeholder="Ask ${t.id} a question" data-enter="send" aria-label="Ask a question"><button class="btn" data-act="send">Send</button></div></div>
+   <div class="composer"><input class="field" id="chatIn" placeholder="Ask the twin a question" data-enter="send" aria-label="Ask a question"><button class="btn" data-act="send">Send</button></div></div>
  </div>
- <div class="card ev sticky"><h3>Survey answers ${chip(`${t.waves} of 3 waves`)}</h3><div class="evx" id="evx"><i></i>Inferred · no direct answer</div>
+ <div class="card ev sticky"><h3>${t.id}’s survey answers ${chip(`${t.waves} of 3 waves`)}</h3><div class="evx" id="evx"><i></i>Inferred · no direct answer</div>
   ${EVID.map(([q,l,a,w])=>`<div class="evc" data-q="${q}"><span class="w">${q} · ${w}</span><div class="q">${l}</div><b>${a}</b></div>`).join('')}</div></div>`}
 function renderChat(){const log=$('#log');if(!log)return;const t=S.twin;
- log.innerHTML=S.chat.map(m=>m.u?`<div class="bub u">${esc(m.text)}</div>`:`<div class="row-t">${av(t.id,'sm')}<div class="bub t"><span class="tx">${esc(m.text)}</span>${m.stream?'':`<div>${srcTag(m.s,m.ref)}</div>`}</div></div>`).join('');
+ log.innerHTML=S.chat.map(m=>m.u?`<div class="bub u">${esc(m.text)}</div>`:`<div class="row-t">${av(t.id,'sm tw')}<div class="bub t"><span class="tx">${esc(m.text)}</span>${m.stream?'':`<div>${chatTag(m.s,m.ref)}</div>`}</div></div>`).join('');
  const asked=new Set(S.chat.filter(m=>m.u).map(m=>m.text));
  $('#prompts').innerHTML=SCRIPT.filter(s=>!asked.has(s[0])).map(s=>`<button class="prompt" data-act="ask" data-q="${esc(s[0])}">${s[0]}</button>`).join('');
  log.scrollTop=log.scrollHeight}
 function evid(refs,s){$$('.evc').forEach(e=>{e.classList.toggle('hit',s==='g'&&refs.includes(e.dataset.q));e.classList.toggle('near',s==='x'&&refs.includes(e.dataset.q))});$('#evx')?.classList.toggle('show',s==='x')}
 function ask(text){if(!text||S.talk||$('.typing'))return;S.chat.push({u:1,text});renderChat();evid([],'');
- const log=$('#log');log.insertAdjacentHTML('beforeend',`<div class="row-t typing-row">${av(S.twin.id,'sm')}<div class="bub t typing"><i></i><i></i><i></i></div></div>`);log.scrollTop=1e6;
+ const log=$('#log');log.insertAdjacentHTML('beforeend',`<div class="row-t typing-row">${av(S.twin.id,'sm tw')}<div class="bub t typing"><i></i><i></i><i></i></div></div>`);log.scrollTop=1e6;
  const sc=SCRIPT.find(s=>s[0]===text);
  const ans=sc?{text:sc[1],s:sc[2],ref:sc[3],refs:sc[4]}:{text:'I would weigh that against weight loss, tolerability and what my patients’ coverage allows. I have not been asked about it directly.',s:'x',ref:'',refs:['Q14']};
  later(()=>{const m={text:'',s:ans.s,ref:ans.ref,stream:true};S.chat.push(m);renderChat();evid(ans.refs,ans.s);S.talk=true;$('#stage')?.classList.add('talk');
@@ -956,7 +1025,7 @@ function updateField(){if(!$('#fD'))return;const n=S.fieldN,k=Math.max(1,S.field
 function startLoop(){let i=0;const tick=()=>{$$('.ls').forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('done',j<i)});i=(i+1)%4;later(tick,1500)};tick()}
 
 /* ---------- reports (future) ---------- */
-function rRep(){const{R,Y}=planTotals();const A=[['14:02','Study created',`Oral option message test · ${S.questions.length} questions`,'—'],['14:03','Source plan set',['real','blend','syn'].map(k=>S.questions.filter(q=>q.src===k).length+' '+{real:'real',blend:'blended',syn:'synthetic'}[k]).join(' · '),'—'],['14:03','Survey data matched','Q16, Q27, Q31 Wave 1 · Q38 partial','Data 2026.11'],['14:04','Twins loaded',`${coh(S.studyCohort).name} · ${coh(S.studyCohort).market} · ${fmt(coh(S.studyCohort).real)}`,'Twins 3.2'],['14:05','Responses generated',`${fmt(R)} real · ${fmt(Y)} synthetic`,'Model 2.4'],['14:05','Guardrail check','No off-label or adverse-event content','Rules 1.7'],['14:06','Results published','Brand team','—']];
+function rRep(){const{A:sA,D:sD,C:sC}=planTotals();const A=[['14:02','Study created',`Oral option message test · ${S.questions.length} questions`,'—'],['14:03','Source plan set',['svy','twin','exp'].map(k=>S.questions.filter(q=>q.src===k).length+' '+{svy:'survey only',twin:'digital twins',exp:'expanded'}[k]).join(' · '),'—'],['14:03','Survey data matched','Q16, Q27, Q31 Wave 1 · Q38 partial','Data 2026.11'],['14:04','Digital twins loaded',`${coh(S.studyCohort).name} · ${coh(S.studyCohort).market} · ${fmt(coh(S.studyCohort).real)}`,'Twins 3.2'],['14:05','Responses generated',`${fmt(sA)} survey · ${fmt(sD)} digital twin · ${fmt(sC)} cohort twin`,'Model 2.4'],['14:05','Guardrail check','No off-label or adverse-event content','Rules 1.7'],['14:06','Results published','Brand team','—']];
  return head('Reports',0)+`<div class="g-3">${[['PowerPoint readout','ppt'],['Data tables','xls'],['Audit trail','audit']].map(([t,k],i)=>`<div class="card exp anim fade" style="transition-delay:${i*100}ms">${ICO[k]}<h3>${t}</h3><button class="btn sec full" data-act="noop">Export</button></div>`).join('')}</div>
  <div class="card flush mt"><div class="card-h" style="padding:20px 24px 0;margin-bottom:16px"><h3>Audit trail</h3>${chip('Oral option message test · 7 Dec 2026')}</div><table class="tbl"><thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Version</th></tr></thead><tbody>
  ${A.map((r,i)=>`<tr class="anim fade" style="transition-delay:${200+i*60}ms"><td>${r[0]}</td><td class="nm">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>`}
@@ -988,17 +1057,18 @@ function startNet(){const svg=$('#net');if(!svg)return;const gen=GEN;const r=rng
 
 /* ---------- walkthrough ---------- */
 const TOUR=[
- {ch:'Overview',hero:1,t:'Digital Research Audiences',d:'Ask physicians a question and get an answer in minutes. Answers come from M3 survey data where it exists, and from AI twins of the same physicians where it does not.'},
- {ch:'Audiences',sc:'audiences',pre:()=>{S.cohortId=null},el:'#cgrid',t:'Audience library',d:'Each cohort is a group of verified physicians who answered M3 surveys. Every physician has an AI twin built from their own answers.'},
- {ch:'Audiences',sc:'audiences',pre:()=>{S.cohortId='pcp-us';S.aud.mode='blend';S.aud.total=700},el:'#wall',t:'Real and synthetic twins',d:'Solid tiles are surveyed physicians. Outline tiles are synthetic twins, added to reach the sample size you need.'},
- {ch:'Audiences',sc:'audiences',el:'.aud-card',t:'Choose the mix',d:'Use real answers only, blend in synthetic twins, or go fully synthetic. Effective n and margin of error update as you go.'},
+ {ch:'Overview',hero:1,t:'Digital Research Audiences',d:'Every physician in DRA answered real M3 surveys. Their answers build a digital twin of each one. Ask a question: if they answered it before you get their real answer, if not their twin answers.'},
+ {ch:'Audiences',sc:'audiences',pre:()=>{S.cohortId=null},el:'#cgrid',t:'Audience library',d:'Each cohort is a group of physicians who answered M3 surveys. Every one of them has a digital twin.'},
+ {ch:'Audiences',sc:'audiences',pre:()=>{S.cohortId='pcp-us';S.aud.mode='blend';S.aud.total=700},el:'#wall',t:'Physicians and cohort twins',d:'Full-colour tiles are real surveyed physicians. Outline tiles are cohort twins: synthetic physicians added to reach the sample size you need.'},
+ {ch:'Audiences',sc:'audiences',el:'.lin',t:'From physician to digital twin',d:'A digital twin is built from one real physician’s survey answers, and answers new questions as that physician would. A cohort twin has no real counterpart.'},
+ {ch:'Audiences',sc:'audiences',el:'.aud-card',t:'Choose the mix',d:'Use surveyed physicians only, expand with cohort twins, or use cohort twins alone. Effective n and margin of error update as you go.'},
  {ch:'Studies',sc:'studies',el:'.modes',t:'Study types',d:'Quick ask, survey pre-test, message test, product profile, or a one-to-one twin interview.'},
- {ch:'Studies',sc:'studies',el:'#qlist',t:'Matched to survey data',d:'Each question is checked against past surveys. If it was already asked with enough respondents, the real answers are used. If not, twins answer it.'},
- {ch:'Studies',sc:'studies',el:'.g-st > .sticky',t:'Source plan',d:'See how many responses are real and how many are synthetic, then run a live session and watch the panel answer.'},
- {ch:'Results',sc:'results',pre:()=>{S.view='blend'},el:'.toolbar',t:'Compare sources',d:'Switch between Real, Blended and Synthetic to see how far the twins move the answer.'},
+ {ch:'Studies',sc:'studies',el:'#qlist',t:'Survey first, then twins',d:'Each question is checked against past surveys. Physicians who already answered it give their real answer. Their digital twins answer what they were never asked. Cohort twins expand the sample.'},
+ {ch:'Studies',sc:'studies',el:'.g-st > .sticky',t:'Source plan',d:'See how many answers are real survey answers, digital twin answers and cohort twin answers, then run a live session.'},
+ {ch:'Results',sc:'results',pre:()=>{S.view='exp'},el:'.toolbar',t:'Add one layer at a time',d:'Start with real survey answers, add digital twins, then cohort twins, and see how far each layer moves the answer.'},
  {ch:'Results',sc:'results',el:'#drc',t:'Drivers and brand perceptions',d:'Questions already in the survey, such as MaxDiff drivers and best-performer ratings, come straight from physician responses.'},
- {ch:'Results',sc:'results',el:'.g-3',t:'Voices from the panel',d:'Grounded quotes cite the survey question behind them. Inferred quotes are flagged. Follow up to interview that physician’s twin.'},
- {ch:'Interview',sc:'interview',pre:()=>{S.twin=null;S.chat=[]},el:'.iv',t:'Twin interview',d:'Talk to one physician’s twin. The survey answers behind each reply light up on the right.'},
+ {ch:'Results',sc:'results',el:'.g-3',t:'Voices from the panel',d:'Survey answers are the physician’s own words. Digital twin and cohort twin quotes are labelled as such. Interview any physician’s twin to follow up.'},
+ {ch:'Interview',sc:'interview',pre:()=>{S.twin=null;S.chat=[]},el:'.iv',t:'Twin interview',d:'Talk to one physician’s digital twin. That physician’s real survey answers behind each reply light up on the right.'},
  {ch:'Trust',sc:'trust',el:'.calib',t:'Trust and calibration',d:'Twins are back-tested against held-out survey answers, by cohort and over time.',fut:1},
  {ch:'Field',sc:'field',el:'.loop',t:'Validate with real HCPs',d:'Send a synthetic result to the M3 panel for a fast real-world check, then recalibrate the twins with the answers.',fut:1},
  {ch:'Reports',sc:'reports',el:'.tbl',t:'Reports and audit trail',d:'Export a readout and data tables, with a full record of which answers were real and which were synthetic.',fut:1},
@@ -1080,8 +1150,8 @@ document.addEventListener('change',e=>{if(e.target.id==='markTog')document.body.
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.dataset&&t.dataset.enter)ACT[t.dataset.enter]();if(e.key==='Enter'&&t.classList&&t.classList.contains('cc'))ACT.cohort(t)});
 document.addEventListener('mouseover',e=>{const w=e.target.closest('.wt.r,.wt.s'),hc=$('#hc');if(!w){hc.classList.remove('show');return}
  const c=coh(S.cohortId);if(!c)return;const t=twinAt(c,+w.dataset.i),g=w.classList.contains('s');
- hc.innerHTML=`${av(t.id,'lg',g)}<div><b>${g?'Synthetic twin':t.id}</b><span>${g?'Generated from cohort profile':`${t.setting} · ${t.yrs} yrs · ${t.pts} obesity patients/mo`}</span></div>`;
- const r=w.getBoundingClientRect();hc.style.left=Math.min(innerWidth-300,Math.max(8,r.left-10))+'px';hc.style.top=(r.bottom+8)+'px';hc.classList.add('show')});
+ hc.innerHTML=g?`${av(t.id,'lg',true)}<div><b>Cohort twin</b><span>Synthetic · generated from the cohort</span></div>`:`${av(t.id,'lg')}<span class="ar">→</span>${av(t.id,'lg tw')}<div><b>${t.id}</b><span>${fmt(t.ans)} survey answers · digital twin</span></div>`;
+ const r=w.getBoundingClientRect();hc.style.left=Math.min(innerWidth-380,Math.max(8,r.left-10))+'px';hc.style.top=(r.bottom+8)+'px';hc.classList.add('show')});
 
 go('audiences');
 let seen=false;try{seen=localStorage.getItem('dra-tour')==='1'}catch(e){}
